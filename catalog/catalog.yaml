@@ -1,0 +1,141 @@
+version: "0.1.0"
+rules:
+  layering:
+    path: rules/layering.md
+    scope: always
+    summary: calls go downward only; an interrupt holds no policy
+  design-clarity:
+    path: rules/design-clarity.md
+    scope: always
+    summary: one decision lives in one place
+  design-change:
+    path: rules/design-change.md
+    scope: always
+    summary: one change fixes one problem, then recheck dependents
+  execution-context:
+    path: rules/execution-context.md
+    scope: always
+    summary: name thread, interrupt, or bottom half before sharing or blocking
+  interface-and-units:
+    path: rules/interface-and-units.md
+    scope: always
+    summary: buffer owner, one error policy, time base, and units
+  evidence-honesty:
+    path: rules/evidence-honesty.md
+    scope: always
+    summary: not-run is not a pass
+  kernel-c:
+    path: rules/kernel-c.md
+    scope: profile
+  bsp-driver:
+    path: rules/bsp-driver.md
+    scope: profile
+  autosar-classic:
+    path: rules/autosar-classic.md
+    scope: profile
+  misra-posture:
+    path: rules/misra-posture.md
+    scope: profile
+  middleware-cxx:
+    path: rules/middleware-cxx.md
+    scope: profile
+
+profiles:
+  kernel:
+    include:
+      - "**/kernel/**"
+      - "**/drivers/**"
+    exclude: []
+    languages: [c]
+    rules: [kernel-c]
+  bsp-driver:
+    include:
+      - "**/bsp/**"
+      - "**/mcal/**"
+      - "**/hal/**"
+    exclude: []
+    languages: [c]
+    rules: [bsp-driver, misra-posture]
+  autosar-classic:
+    include:
+      - "**/bsw/**"
+      - "**/swc/**"
+    exclude: []
+    languages: [c]
+    rules: [autosar-classic, misra-posture]
+  middleware-cxx:
+    include:
+      - "**/middleware/**"
+      - "**/*ara*/**"
+    exclude: []
+    languages: [cpp]
+    rules: [middleware-cxx, misra-posture]
+    exceptions_cross_abi: false
+
+skills:
+  change-closed-loop: skills/change-closed-loop
+  fusa-software-change: skills/fusa-software-change
+  static-check: skills/static-check
+  dynamic-check: skills/dynamic-check
+
+tools:
+  compiler-warnings:
+    command: cc
+    args: ["-Wall", "-Wextra"]
+    required_for: []
+    tier: everyday
+  clang-format:
+    command: clang-format
+    args: ["--dry-run", "--Werror"]
+    required_for: []
+    tier: everyday
+  clang-tidy:
+    command: clang-tidy
+    args: []
+    required_for: []
+    tier: everyday
+  cppcheck:
+    command: cppcheck
+    args: ["--enable=warning,style,performance,portability"]
+    required_for: []
+    tier: everyday
+  lizard:
+    command: lizard
+    args: ["-C", "15"]
+    required_for: []
+    tier: everyday
+  checkpatch:
+    command: scripts/checkpatch.pl
+    args: ["--no-tree"]
+    required_for: []
+    tier: everyday
+  ctest:
+    command: ctest
+    args: ["--output-on-failure"]
+    required_for: []
+    tier: dynamic
+  qac:
+    command: ""
+    args: []
+    required_for: []
+    tier: compliance
+  pc-lint-plus:
+    command: ""
+    args: []
+    required_for: []
+    tier: compliance
+  polyspace-bug-finder:
+    command: ""
+    args: []
+    required_for: []
+    tier: compliance
+  polyspace-code-prover:
+    command: ""
+    args: []
+    required_for: []
+    tier: proof
+  coverity:
+    command: ""
+    args: []
+    required_for: []
+    tier: compliance

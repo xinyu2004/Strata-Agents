@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strata-agents.local/schemas/strata.schema.json",
+  "title": "strata.yaml",
+  "description": "Project configuration for Strata. Agent files are generated from this document; edit this file, then run strata apply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalog", "catalog_version", "agents", "profiles", "skills", "tools"],
+  "properties": {
+    "catalog": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path to the Strata catalog root, absolute or relative to this file."
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pinned catalog version. apply refuses a different catalog/catalog.yaml version."
+    },
+    "agents": {
+      "type": "array",
+      "description": "Which tools read the generated files. Supported names: cursor, codex, claude, opencode. apply writes only this list and refuses an empty list.",
+      "items": {
+        "type": "string",
+        "enum": ["cursor", "codex", "claude", "opencode"]
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "description": "Path-scoped rule sets. Keys are catalog profile ids.",
+      "additionalProperties": { "$ref": "#/$defs/profile" }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Skill ids to copy into .agents/skills and .claude/skills.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tools": {
+      "type": "object",
+      "description": "Commands a check skill may run. init leaves this empty until static-check or dynamic-check is enabled. An omitted tool is not filled from the catalog. An empty command skips the tool.",
+      "additionalProperties": { "$ref": "#/$defs/tool" }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "include": {
+          "type": "array",
+          "description": "Directory globs ending in /**, or file globs such as **/*.c. Directory globs project nested AGENTS.md. File globs project Cursor, Claude, and OpenCode rule files.",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "exclude": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "languages": {
+          "type": "array",
+          "description": "c maps to .c and .h. cpp maps to .cpp, .cc, .cxx, .hpp, .hh, and .hxx. Empty means every language.",
+          "items": { "type": "string", "enum": ["c", "cpp"] }
+        },
+        "rules": {
+          "type": "array",
+          "description": "Catalog rule ids. Omit to keep the catalog default.",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "exceptions_cross_abi": {
+          "type": "boolean",
+          "description": "middleware-cxx only. False means exceptions stop at the module ABI."
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Bare executable name looked up on PATH, or a full path. Empty skips the tool. A missing full path is not replaced with a PATH lookup."
+        },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "required_for": {
+          "type": "array",
+          "description": "Profile ids. When one of these profiles matches the files under edit and this tool is missing, static-check stops instead of reporting a pass.",
+          "items": { "type": "string" }
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["everyday", "compliance", "proof", "dynamic"],
+          "description": "Report row. Omit to keep the catalog tier. Unknown tools default to everyday."
+        }
+      }
+    }
+  }
+}

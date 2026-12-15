@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".agents/generated/strata-autosar-classic.md",
+    ".agents/generated/strata-bsp-driver.md",
+    ".agents/generated/strata-kernel.md",
+    ".agents/generated/strata-middleware-cxx.md"
+  ]
+}

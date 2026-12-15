@@ -1,0 +1,80 @@
+# Example ECU tree. Edit this file, then run strata apply from the repository root:
+#   python -m strata apply --config examples/demo-tree/strata.yaml
+catalog: ../../catalog
+catalog_version: "0.1.0"
+# agents: who reads the generated files. apply writes only these names.
+# Supported: cursor, codex, claude, opencode.
+agents:
+  - cursor
+  - codex
+  - claude
+  - opencode
+profiles:
+  kernel:
+    enabled: true
+    include:
+      - "**/kernel/**"
+      - "**/drivers/**"
+    exclude: []
+    languages: [c]
+  bsp-driver:
+    enabled: true
+    include:
+      - "**/bsp/**"
+      - "**/mcal/**"
+      - "**/hal/**"
+    exclude: []
+    languages: [c]
+  autosar-classic:
+    enabled: true
+    include:
+      - "**/bsw/**"
+      - "**/swc/**"
+    exclude: []
+    languages: [c]
+  middleware-cxx:
+    enabled: true
+    include:
+      - "**/middleware/**"
+      - "**/*ara*/**"
+    exclude: []
+    languages: [cpp]
+    exceptions_cross_abi: false
+skills:
+  - change-closed-loop
+  - fusa-software-change
+  - static-check
+  - dynamic-check
+tools:
+  compiler-warnings:
+    command: cc
+    args: ["-Wall", "-Wextra"]
+    required_for: []
+  clang-format:
+    command: clang-format
+    args: ["--dry-run", "--Werror"]
+    required_for: []
+  clang-tidy:
+    command: clang-tidy
+    args: []
+    required_for: []
+  cppcheck:
+    command: cppcheck
+    args: ["--enable=warning,style,performance,portability"]
+    required_for: []
+  lizard:
+    command: lizard
+    args: ["-C", "15"]
+    required_for: []
+  checkpatch:
+    command: scripts/checkpatch.pl
+    args: ["--no-tree"]
+    required_for: []
+  ctest:
+    command: ctest
+    args: ["--output-on-failure"]
+    required_for: []
+  # Commercial tools stay omitted until a command exists, for example:
+  # qac:
+  #   command: qacli
+  #   args: ["analyze"]
