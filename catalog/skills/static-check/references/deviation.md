@@ -7,6 +7,8 @@ Rule id:
 Location:
 Tool:
 Reason:
+In source:
+Safety impact:
 Approval:
 Date:
 ```

@@ -24,6 +24,10 @@ rules:
     path: rules/evidence-honesty.md
     scope: always
     summary: not-run is not a pass
+  verification-level:
+    path: rules/verification-level.md
+    scope: always
+    summary: a lower gate does not close the next level; assert the consumer's value
   kernel-c:
     path: rules/kernel-c.md
     scope: profile
@@ -77,6 +81,8 @@ skills:
   fusa-software-change: skills/fusa-software-change
   static-check: skills/static-check
   dynamic-check: skills/dynamic-check
+  requirements-quality: skills/requirements-quality
+  trace-check: skills/trace-check
 
 tools:
   compiler-warnings:

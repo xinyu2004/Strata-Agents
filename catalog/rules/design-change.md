@@ -10,7 +10,7 @@ Required:
 - Before editing, list the dependents: callers, shared data, init order, error paths, and another layer this change could push out of place. A dependent you did not recheck is the one that gets pushed.
 - When another defect shows up during the edit, record it and leave that code untouched. The record format is in the `change-closed-loop` skill.
 - After the edit, recheck the dependents, not only the line you changed.
-- A behavior change needs one check that fails before the edit. How to run it is in the `dynamic-check` skill.
+- A behavior change needs one check that fails before the edit. The check names its level. A lower level does not close a higher one. How to run it is in the `dynamic-check` skill. The levels are in `verification-level`.
 
 The note before editing is only these lines. The steps and the blank template are in the `change-closed-loop` skill:
 

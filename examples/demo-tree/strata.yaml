@@ -45,6 +45,8 @@ skills:
   - fusa-software-change
   - static-check
   - dynamic-check
+  - requirements-quality
+  - trace-check
 tools:
   compiler-warnings:
     command: cc

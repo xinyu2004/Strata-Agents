@@ -34,4 +34,4 @@ Split findings into three classes. The template is [references/report.md](refere
 - deviation: a departure from a Required rule. Write it in [references/deviation.md](references/deviation.md). Leave approval empty.
 - tool noise: say why this one is not changed.
 
-cppcheck, clang-tidy, and compiler warnings appear only on `everyday`. They are not a MISRA compliance conclusion.
+cppcheck, clang-tidy, and compiler warnings appear only on `everyday`. They are not a MISRA compliance conclusion. Which conclusion each tool may record is in [references/conclusion.md](references/conclusion.md). A deviation that stays in the tree also names the in-source note and the safety impact. Leave approval empty.

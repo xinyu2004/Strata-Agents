@@ -314,7 +314,9 @@ def _merge_opencode(files: dict[str, str], root: Path) -> None:
 def _copy_skills(files: dict[str, str], config: dict[str, Any]) -> None:
     agents = set(config.get("agents") or [])
     destinations: list[str] = []
-    if agents & {"cursor", "codex", "opencode"}:
+    if "cursor" in agents:
+        destinations.append(".cursor/skills")
+    if agents & {"codex", "opencode"}:
         destinations.append(".agents/skills")
     if "claude" in agents:
         destinations.append(".claude/skills")

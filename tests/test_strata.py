@@ -113,12 +113,16 @@ def test_directory_projection_does_not_duplicate_into_cursor_rules(tmp_path: Pat
     assert "exceptions_cross_abi is false" in files["middleware/AGENTS.md"]
     assert "exceptions_cross_abi is false" in files["vendor/ara-com/AGENTS.md"]
     assert "One decision lives in one place" in files["AGENTS.md"]
+    assert "does not close the next level" in files["AGENTS.md"]
+    assert "does not close the next level" in files[".cursor/rules/strata-baseline.mdc"]
     assert "alwaysApply: true" in files[".cursor/rules/strata-baseline.mdc"]
     assert "One decision lives in one place" in files[".cursor/rules/strata-baseline.mdc"]
     assert "One decision lives in one place" not in files["drivers/AGENTS.md"]
     assert files["CLAUDE.md"].strip().endswith("@AGENTS.md")
     assert ".agents/skills/static-check/SKILL.md" in files
+    assert ".cursor/skills/static-check/SKILL.md" in files
     assert files[".agents/skills/static-check/SKILL.md"] == files[".claude/skills/static-check/SKILL.md"]
+    assert files[".cursor/skills/static-check/SKILL.md"] == files[".claude/skills/static-check/SKILL.md"]
     assert ".agents/generated/strata-kernel.md" in files
     assert "opencode.json" in files
 
@@ -147,6 +151,8 @@ def test_cursor_only_skips_nested_and_build(tmp_path: Path):
     assert "drivers/AGENTS.md" not in cursor_files
     assert "AGENTS.md" not in cursor_files
     assert ".cursor/rules/strata-kernel.mdc" in cursor_files
+    assert ".cursor/skills/static-check/SKILL.md" in cursor_files
+    assert ".agents/skills/static-check/SKILL.md" not in cursor_files
     assert "alwaysApply: true" in cursor_files[".cursor/rules/strata-baseline.mdc"]
 
 

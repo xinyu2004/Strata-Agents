@@ -30,3 +30,5 @@ Use [references/evidence.md](references/evidence.md).
 - Keep the command. When the version cannot be read, write `version-unknown`.
 
 When behavior changes, at least one check must be able to fail before the edit. If that check does not exist, say so under `Verification still missing`. Do not add an assertion that is always true.
+
+Name the level of the command that ran: unit, integration, or system-or-target. How to place the assertion is in [references/levels.md](references/levels.md). A green result closes only that level. The rule is `verification-level`.

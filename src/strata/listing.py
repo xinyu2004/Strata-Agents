@@ -52,7 +52,7 @@ def format_listing(catalog: dict, project: dict | None = None) -> str:
         lines.append("Skills only: strata init --skills static-check")
         lines.append("Clear one side: strata init --rules reset")
         lines.append("Start over: strata init --reset")
-        lines.append("The six always-on rules above are included on apply, with or without --rules.")
+        lines.append("The always-on rules above are included on apply, with or without --rules.")
     else:
         if project.get("agents"):
             lines.append("These groups are what the agent reads after strata apply.")
