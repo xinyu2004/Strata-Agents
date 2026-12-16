@@ -25,37 +25,37 @@ English documentation: [README.md](README.md).
 <table>
   <thead>
     <tr>
-      <th align="left" width="1%">规则</th>
+      <th align="left" width="240">规则</th>
       <th align="left">用途</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="1%" nowrap><code>layering</code></td>
+      <td width="240" nowrap><code>layering</code></td>
       <td>依赖只向下，只通过公开头文件。下层不回调上层的业务。中断里不放策略。</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>design-clarity</code></td>
+      <td width="240" nowrap><code>design-clarity</code></td>
       <td>一个判断只住一处。一个函数一件事。共享可变状态有主人。用布尔拼出来的隐藏状态机改成有名字的状态。</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>design-change</code></td>
+      <td width="240" nowrap><code>design-change</code></td>
       <td>一次改动只解决一件事，并写明必须仍然成立的不变量。途中发现的第二个问题记下来，不写进同一次 diff。改完复查依赖方。</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>execution-context</code></td>
+      <td width="240" nowrap><code>execution-context</code></td>
       <td>碰到共享数据或可能阻塞的代码，写明跑在线程、中断还是底半部。中断里不分配、不睡眠、不等待线程持有的锁。锁的顺序固定。</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>interface-and-units</code></td>
+      <td width="240" nowrap><code>interface-and-units</code></td>
       <td>对外头文件是合同：缓冲区谁分配谁释放、模块用哪一种错误返回、时间用哪一个时基、物理量是什么单位。改合同的同一次改动里更新调用方。变体集中在一处开关，不复制多份 <code>#ifdef</code>。</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>evidence-honesty</code></td>
+      <td width="240" nowrap><code>evidence-honesty</code></td>
       <td>检查、覆盖率或证明只有命令实际跑完才记录。没跑的写成 <code>not-run</code>，这不是通过。</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>verification-level</code></td>
+      <td width="240" nowrap><code>verification-level</code></td>
       <td>一次通过要写明是哪一层。单元关不了集成，集成关不了系统或目标机。断言读的是使用方真正用到的值。</td>
     </tr>
   </tbody>

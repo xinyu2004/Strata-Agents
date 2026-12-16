@@ -25,37 +25,37 @@ Applied to every file. Cursor also receives `.cursor/rules/strata-baseline.mdc` 
 <table>
   <thead>
     <tr>
-      <th align="left" width="1%">rule</th>
+      <th align="left" width="240">rule</th>
       <th align="left">purpose</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="1%" nowrap><code>layering</code></td>
+      <td width="240" nowrap><code>layering</code></td>
       <td>Calls go downward only, through a public header. A lower layer does not call back into business logic. An interrupt handler does not hold policy.</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>design-clarity</code></td>
+      <td width="240" nowrap><code>design-clarity</code></td>
       <td>One decision lives in one place. A function does one job. Shared mutable state has an owner. Hidden boolean state machines become named states.</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>design-change</code></td>
+      <td width="240" nowrap><code>design-change</code></td>
       <td>One change fixes one problem and names the invariant that must still hold. A second bug found along the way is recorded, not folded into the same diff. Dependents are rechecked.</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>execution-context</code></td>
+      <td width="240" nowrap><code>execution-context</code></td>
       <td>Code that shares data or may block states whether it runs in a thread, an interrupt, or a bottom half. Interrupt context does not allocate, sleep, or wait on a thread's lock. Lock order stays fixed.</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>interface-and-units</code></td>
+      <td width="240" nowrap><code>interface-and-units</code></td>
       <td>A public header is the contract: who owns the buffer, which error policy the module uses, which time base, and the unit of each physical quantity. Callers update in the same change. Variants live in one switch, not copied <code>#ifdef</code>s.</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>evidence-honesty</code></td>
+      <td width="240" nowrap><code>evidence-honesty</code></td>
       <td>A check, a coverage number, or a proof is recorded only after the command actually ran. Anything not run is <code>not-run</code>, which is not a pass.</td>
     </tr>
     <tr>
-      <td width="1%" nowrap><code>verification-level</code></td>
+      <td width="240" nowrap><code>verification-level</code></td>
       <td>A passing check names its level. Unit does not close integration, and integration does not close a system or target run. The assertion reads the value the consumer uses.</td>
     </tr>
   </tbody>
